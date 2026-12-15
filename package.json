@@ -1,0 +1,31 @@
+{
+  "name": "playroom-redux-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Учебный магазин на HTML, CSS, JavaScript и Redux Toolkit",
+  "scripts": {
+    "dev": "node server/dev.js",
+    "build": "vite build",
+    "test": "node --test tests/",
+    "server": "node server/index.js",
+    "dev:full": "node server/dev.js",
+    "test:mail": "node server/test-smtp.js",
+    "dev:web": "vite --host 0.0.0.0",
+    "start": "node server/prod.js",
+    "check-node": "node -e \"const v=process.versions.node.split('.')[0]; if(v<20){console.error('Нужен Node.js 20 или новее. Сейчас: '+process.version);process.exit(1)}\"",
+    "preinstall": "node -e \"const v=process.versions.node.split('.')[0]; if(v<20){console.error('\\n!! Нужен Node.js 20 или новее. Сейчас: '+process.version+'\\n!! Скачайте LTS с https://nodejs.org\\n');process.exit(1)}\""
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.8.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.2"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

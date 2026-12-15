@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Учебное приложение</title>
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <div class="container header-inner">
+        <nav class="main-nav">
+          <button class="nav-tab nav-active" type="button" data-action="tab-select" data-tab="store">Каталог</button>
+          <button class="nav-tab" type="button" data-action="tab-select" data-tab="feedback">Обратная связь</button>
+          <button class="nav-tab" type="button" data-action="tab-select" data-tab="calculator">Калькуляторы</button>
+        </nav>
+
+        <button class="header-cart" type="button" data-action="cart-open">
+          Корзина (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <main class="container main-content tab-panel" data-tab-panel="store">
+      <h1>Каталог</h1>
+      <p class="product-count" id="product-count">5 товаров</p>
+      <div class="category-filters" id="category-filters"></div>
+      <div class="product-grid" id="product-grid"></div>
+    </main>
+
+    <main class="container main-content tab-panel" data-tab-panel="feedback" hidden>
+      <h1>Обратная связь</h1>
+
+      <div id="feedback-app" class="feedback-app"></div>
+    </main>
+
+    <main class="container main-content tab-panel" data-tab-panel="calculator" hidden>
+      <h1>Калькулятор</h1>
+      <div id="calculator-app"></div>
+    </main>
+
+    <dialog id="product-dialog" class="product-dialog">
+      <div id="product-detail"></div>
+    </dialog>
+
+    <dialog id="cart-dialog" class="cart-dialog">
+      <div class="drawer">
+        <div class="drawer-header">
+          <h2 id="cart-title">Корзина</h2>
+          <button class="close-button" type="button" data-action="cart-close" aria-label="Закрыть корзину">×</button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+        <div class="drawer-footer" id="drawer-footer"></div>
+      </div>
+    </dialog>
+
+    <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
